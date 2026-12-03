@@ -2,8 +2,7 @@
 # For more see: http://jekyllrb.com/docs/permalinks/
 permalink: /:categories/:year/:month/:day/:title
 
-exclude: [".rvmrc", ".rbenv-version", "README.md", "Rakefile", "changelog.md", "DevGuide.md"]
-highlighter: null
+highlighter: rouge
 markdown: kramdown
 extensions: [fenced_code_blocks]
 excerpt_separator: "<!--more-->"
@@ -16,6 +15,12 @@ baseurl: "" #
 #Include and exclude directories
 include: ["_pages"]
 exclude:
+  - .rvmrc
+  - .rbenv-version
+  - README.md
+  - Rakefile
+  - changelog.md
+  - DevGuide.md
   - Gemfile
   - Gemfile.lock
 
@@ -176,6 +181,7 @@ JB :
 raffle :
   sheetID : "1FXm3RikfHvJ-vCRpPzh8YWCHeFF14p37ZG-qxS-cAR8"
   nameColumn : "FULL NAME"
+  questionColumn : "Do you want to be in the raffle for a prize giveaway?"
 
 
 # Plugins
