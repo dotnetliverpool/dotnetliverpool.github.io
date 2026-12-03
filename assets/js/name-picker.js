@@ -38,8 +38,9 @@ $(document).ready(function() {
 function fetchNamesFromAPI() {
     const sheetID = $('#sheetID').val();  
     const colName = $('#colName').val();
-    const apiURL = 'https://script.google.com/macros/s/AKfycbzKHKLP1VZl4oyH93bSD-UWXA41FB8HQhtiM9hHkxl-igYnAV-9pPOyaRFrHxeLzXRi/exec'
-    return $.get(`${apiURL}?sheet_id=${sheetID}&column_name=${colName}`)
+    const questionColumn = $('#questionColumn').val();
+    const apiURL = 'https://script.google.com/macros/s/AKfycbwLzR-YR9AY55ySjHMI8hX3x2xS9AdF5F44XiGHhkdh1HAMiyBXGS-BM8-q33AoZmqe/exec'
+    return $.get(`${apiURL}?sheet_id=${encodeURIComponent(sheetID)}&column_name=${encodeURIComponent(colName)}&question_column=${encodeURIComponent(questionColumn)}`)
         .then(response => {
             if (response.status === 'success') {
                 return response.data;  
